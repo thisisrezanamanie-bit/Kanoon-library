@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>جستجوی کتابخانه من</title>
+    <style>
+        body { font-family: Tahoma, sans-serif; padding: 20px; background-color: #f0f2f5; }
+        .container { max-width: 900px; margin: auto; background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        h2 { text-align: center; color: #333; }
+        input { width: 100%; padding: 12px; margin-bottom: 20px; box-sizing: border-box; border: 2px solid #ddd; border-radius: 6px; font-size: 16px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: right; }
+        th { background-color: #007bff; color: white; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+        #message { color: #d9534f; font-weight: bold; text-align: center; margin-top: 10px; display: none; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>جستجوی سریع در کتابخانه</h2>
+    <input type="text" id="searchInput" onkeyup="searchBook()" placeholder="نام کتاب را بنویسید...">
+    <p id="message">کتاب مورد نظر در لیست یافت نشد.</p>
+    <table id="bookTable" style="display:none;">
+        <thead>
+            <tr><th>نام کتاب</th><th>نویسنده / مترجم</th><th>حوزه موضوعی</th></tr>
+        </thead>
+        <tbody id="bookBody"></tbody>
+    </table>
+</div>
+
+<script>
+    const books = [
+        {name: "فهرست منابع الکترونیکی", author: "حمیده فیض آبادی", subject: "کتابداری"},
+        {name: "زمین شناسی و حفاری در قرآن", author: "-", subject: "علوم پایه / دینی"},
+        {name: "مدیریت جامع در خدمات کتابداری", author: "علی‌رضا سیدکوهی", subject: "کتابداری"},
+        {name: "گام‌های نخستین به سوی خواندن", author: "احمد صابری پژوه", subject: "کتابداری / آموزشی"},
+        {name: "شناخت و پیاده‌سازی کتابخانه‌های دیجیتال", author: "نانو محمدی گورکانی", subject: "کتابداری / فناوری"},
+        {name: "فرهنگ اصطلاحات کامپیوتر", author: "فریاد رضایی", subject: "علوم رایانه"},
+        {name: "تاریخ ایران/کاخ و وقت", author: "اسماعیل یوردشاهیان", subject: "تاریخ"},
+        {name: "اخلاق و خودسازی", author: "اسماعیل یوردشاهیان", subject: "اخلاقی / دینی"},
+        {name: "تاریخ مغول (چنگیزخان)", author: "رنه گروسه", subject: "تاریخ"},
+        {name: "سیره شهید رجایی", author: "غلامعلی رجایی", subject: "تاریخ / سیاسی"},
+        {name: "ساواک، سازمان اطلاعات و امنیت کشور", author: "منصور شاهدی", subject: "تاریخ / سیاسی"},
+        {name: "تاریخ انقلاب ایران", author: "-", subject: "تاریخ / سیاسی"},
+        {name: "برخورد و شایستگی با جوانان", author: "-", subject: "روانشناسی / تربیتی"},
+        {name: "آمریکا از دیدگاه امام و رهبری", author: "-", subject: "سیاسی / دینی"},
+        {name: "دیوان بهشیار ۱", author: "-", subject: "ادبیات"}
+        // برای افزودن بقیه کتاب‌ها، همین الگو را ادامه دهید
+    ];
+
+    function searchBook() {
+        let input = document.getElementById('searchInput').value.toLowerCase();
+        let tbody = document.getElementById('bookBody');
+        let table = document.getElementById('bookTable');
+        let msg = document.getElementById('message');
+        tbody.innerHTML = "";
+        
+        if (input === "") { table.style.display = "none"; msg.style.display = "none"; return; }
+
+        let filtered = books.filter(b => b.name.toLowerCase().includes(input));
+        
+        if (filtered.length > 0) {
+            table.style.display = "table";
+            msg.style.display = "none";
+            filtered.forEach(b => {
+                tbody.innerHTML += `<tr><td>${b.name}</td><td>${b.author}</td><td>${b.subject}</td></tr>`;
+            });
+        } else {
+            table.style.display = "none";
+            msg.style.display = "block";
+        }
+    }
+</script>
+
+</body>
+</html>
